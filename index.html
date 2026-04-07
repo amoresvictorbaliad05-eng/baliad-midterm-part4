@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structured Webpage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="main-header">
+    <h1>Learning Web Development</h1>
+    <p class="small-text">A simple page using HTML5 semantic elements and CSS selectors.</p>
+  </header>
+
+  <nav class="site-nav">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#interactive">Interactive Demo</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <article id="overview">
+      <h2>Introduction</h2>
+      <p>This webpage demonstrates a structured layout using HTML5 semantic elements like header, navigation, section, article, aside, and footer. The page also includes CSS styling with tag selectors, class selectors, and an ID selector.</p>
+
+      <div class="card">
+        <h3>HTML Structure</h3>
+        <p>Using semantic tags improves accessibility and organizes content for readers and search engines.</p>
+      </div>
+
+      <div class="card">
+        <h3>CSS Styling</h3>
+        <p>Styles are applied with tag selectors, class selectors, and an ID selector to show different levels of specificity.</p>
+      </div>
+    </article>
+
+    <article id="interactive">
+      <h2 id="dynamic-heading">Interactive Demo</h2>
+
+      <p>Name: <strong id="display-name"></strong></p>
+      <p>Course: <strong id="display-course"></strong></p>
+
+      <button id="alert-button">Show welcome alert</button>
+
+      <div class="card">
+        <label for="name-input">Enter your name:</label>
+        <input type="text" id="name-input" placeholder="Your name" />
+        <p>Live output: <span id="live-output">Type your name above</span></p>
+      </div>
+
+      <button id="change-content">Change heading text</button>
+    </article>
+
+    <aside>
+      <h3>Quick Notes</h3>
+      <p>Use semantic HTML to create meaningful page structure.</p>
+      <p>Apply spacing and color to make the layout readable and attractive.</p>
+      <p>Keep your design responsive and easy to scan.</p>
+    </aside>
+  </section>
+
+  <footer>
+    <p>© 2026 WebDev Project • Built with HTML5 & CSS</p>
+  </footer>
+
+  <script>
+    let studentName = 'Amores Victor Baliad';
+    const courseName = 'BSIT';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const displayName = document.getElementById('display-name');
+      const displayCourse = document.getElementById('display-course');
+      const nameInput = document.getElementById('name-input');
+      const liveOutput = document.getElementById('live-output');
+
+      displayName.textContent = studentName;
+      displayCourse.textContent = courseName;
+
+      document.getElementById('alert-button').addEventListener('click', () => {
+        alert(`Welcome ${studentName}! Enjoy the ${courseName} course.`);
+      });
+
+      nameInput.addEventListener('input', () => {
+        liveOutput.textContent = nameInput.value.trim() || 'Type your name above';
+      });
+
+      nameInput.addEventListener('change', () => {
+        const newName = nameInput.value.trim();
+        if (newName && newName !== studentName) {
+          studentName = newName;
+          displayName.textContent = studentName;
+          alert('Name changed!');
+        }
+      });
+
+      document.getElementById('change-content').addEventListener('click', () => {
+        document.getElementById('dynamic-heading').textContent = 'Content updated with JavaScript!';
+      });
+    });
+  </script>
+</body>
+</html>
